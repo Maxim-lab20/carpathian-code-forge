@@ -156,6 +156,7 @@
     .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -241,8 +242,6 @@
       <h2>Let's talk.</h2>
       <p class="intro">A few lines are enough.</p>
       <form class="reach" id="reach">
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-        <input type="hidden" name="subject" value="New message from the Carpathian Code Forge website">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
         <div class="row">
           <label>Your name<input type="text" name="name" required autocomplete="name"></label>
@@ -250,6 +249,7 @@
         </div>
         <label>Company (optional)<input type="text" name="company" autocomplete="organization"></label>
         <label>What do you need?<textarea name="message" required></textarea></label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGpKgjnMJtY6MZPZ"></div>
         <button class="btn" type="submit">Send message</button>
         <p class="form-note" id="form-note" role="status"></p>
       </form>
@@ -279,13 +279,14 @@
     ev.preventDefault();
     note.textContent = 'Sending...';
     try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+      const res = await fetch('https://form.carpathiancodeforge.com/', { method: 'POST', body: new FormData(form) });
       const data = await res.json();
-      if (data.success) { form.reset(); note.textContent = 'Sent. Thank you!'; }
+      if (data.ok) { form.reset(); note.textContent = 'Sent. Thank you!'; }
       else { note.textContent = 'Error. Please try again.'; }
     } catch (e) {
       note.textContent = 'Error. Please try again.';
     }
+    turnstile.reset();
   });
 </script>
 </body>
