@@ -131,8 +131,6 @@
   form.reach textarea { min-height: 150px; resize: vertical; }
   form.reach button { justify-self: start; border: 0; cursor: pointer; font: inherit; }
   .form-note { font-size: 15px; color: var(--ink-soft); min-height: 1.4em; margin: 0; }
-  .direct { text-align: center; margin-top: 30px; color: var(--ink-soft); font-size: 22px; }
-  .direct a { font-family: var(--serif); font-size: 28px; display: inline-block; margin-top: 6px; }
   .hp { display: none; }
 
   a:focus-visible, button:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
@@ -255,7 +253,6 @@
         <button class="btn" type="submit">Send message</button>
         <p class="form-note" id="form-note" role="status"></p>
       </form>
-      <p class="direct">Or email us<br><a href="mailto:maxim.software.lab@gmail.com">maxim.software.lab@gmail.com</a></p>
     </div>
   </section>
 </main>
@@ -285,9 +282,9 @@
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
       const data = await res.json();
       if (data.success) { form.reset(); note.textContent = 'Sent. Thank you!'; }
-      else { note.textContent = 'Error. Please email us.'; }
+      else { note.textContent = 'Error. Please try again.'; }
     } catch (e) {
-      note.textContent = 'Error. Please email us.';
+      note.textContent = 'Error. Please try again.';
     }
   });
 </script>
