@@ -135,18 +135,6 @@
   .direct a { font-family: var(--serif); font-size: 28px; display: inline-block; margin-top: 6px; }
   .hp { display: none; }
 
-  .team { text-align: center; }
-  .person {
-    display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: var(--ink);
-    background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 999px;
-    padding: 12px 14px 12px 12px; min-height: 44px; transition: border-color .2s ease, transform .2s ease;
-  }
-  .person:hover { border-color: var(--pine); transform: translateY(-2px); color: var(--ink); }
-  .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--pine); color: var(--paper);
-    display: grid; place-items: center; font-family: var(--serif); font-size: 20px; }
-  .who { display: grid; text-align: left; line-height: 1.3; }
-  .who span { color: var(--ink-soft); font-size: 15px; }
-  .li { background: #0a66c2; color: #fff; border-radius: 999px; padding: 8px 16px; font-size: 15px; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
   @media (max-width: 1000px) { .clients { flex-wrap: wrap; overflow: visible; } }
 
@@ -182,7 +170,6 @@
     <nav>
       <a href="#clients">Clients</a>
       <a href="#work">What we do</a>
-      <a href="#team">Team</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -206,7 +193,7 @@
   <section id="clients">
     <div class="wrap" style="text-align:center">
       <div class="kicker">Clients</div>
-      <h2>Our teams have worked on projects for:</h2>
+      <h2>End clients we have shipped for.</h2>
       <div class="clients">
         <div class="client reveal"><div class="badge"><img src="https://www.fisglobal.com/Assets/fisglobal/images/apple-touch-icon-180x180.png" alt="FIS Global logo"></div><span>FIS Global</span></div>
         <div class="client reveal"><div class="badge"><img src="logos/dell.svg" alt="Dell logo"></div><span>Dell</span></div>
@@ -250,17 +237,6 @@
     </div>
   </section>
 
-  <section id="team">
-    <div class="wrap team">
-      <div class="kicker">Team</div>
-      <h2>Real people. Check us.</h2>
-      <a class="person reveal" href="https://www.linkedin.com/in/ovidiu-m-19b279322/" target="_blank" rel="noopener">
-        <span class="avatar">OM</span>
-        <span class="who"><b>Ovidiu Maxim</b><span>Founder</span></span>
-        <span class="li">LinkedIn</span>
-      </a>
-    </div>
-  </section>
   <section id="contact" class="contact">
     <div class="wrap">
       <div class="kicker">Contact</div>
