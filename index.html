@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carpathian Code Forge</title>
+<meta name="description" content="A small software studio in Romania. We build web products, Java backends and AI features, and we modernize old systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26 L11 10 L16 18 L21 8 L30 26 Z' fill='%23234236'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --paper-2: #efe7d8;
+    --ink: #1f2a24;
+    --ink-soft: #4b5750;
+    --pine: #234236;
+    --moss: #5d7a5a;
+    --rust: #b5562f;
+    --line: #d9cfbd;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* faint paper grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: .35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: var(--pine); text-underline-offset: 3px; }
+  a:hover { color: var(--rust); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 26px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 34px; height: 34px; }
+  .brand span { font-family: var(--serif); font-size: 21px; letter-spacing: .2px; }
+  nav a { margin-left: 26px; text-decoration: none; color: var(--ink-soft); font-size: 16px; }
+  nav a:hover { color: var(--rust); }
+
+  .hero { padding: 70px 0 30px; position: relative; }
+  .hero .eyebrow {
+    font-size: 14px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--moss);
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(40px, 6.2vw, 74px); line-height: 1.06;
+    margin: 14px 0 24px; max-width: 13ch;
+  }
+  .hero h1 em { font-style: italic; color: var(--pine); }
+  .hero p.lede { font-size: 21px; color: var(--ink-soft); max-width: 36em; margin: 0 0 34px; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px;
+    background: var(--pine); color: var(--paper); text-decoration: none; font-size: 17px;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .btn:hover { background: var(--rust); color: var(--paper); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--pine); border: 1.5px solid var(--pine); margin-left: 10px; }
+  .btn.ghost:hover { background: var(--pine); color: var(--paper); }
+
+  .ridge { display: block; width: 100%; height: auto; margin-top: 60px; }
+  .ridge path.draw {
+    stroke-dasharray: 2400; stroke-dashoffset: 2400;
+    animation: draw 3.2s ease-out .3s forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  section { padding: 90px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 42px);
+    line-height: 1.15; margin: 0 0 18px;
+  }
+  .kicker { font-size: 14px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rust); margin-bottom: 10px; }
+  .intro { color: var(--ink-soft); max-width: 40em; margin: 0 0 46px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card {
+    background: rgba(255,255,255,.45); border: 1px solid var(--line); border-radius: 18px;
+    padding: 30px 30px 26px; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -18px rgba(35,66,54,.45); }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; margin: 10px 0 8px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+  .card svg { width: 42px; height: 42px; }
+
+
+  .clients { display: flex; flex-wrap: nowrap; justify-content: safe center; gap: 8px; margin-top: 10px; overflow-x: auto; padding: 8px 4px 14px; scrollbar-width: thin; }
+  .client { flex: 0 0 96px; text-align: center; }
+  .badge {
+    width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.55); border: 1px solid var(--line);
+    font-family: var(--serif); font-size: 26px; color: var(--pine);
+    box-shadow: 0 10px 24px -18px rgba(35,66,54,.6);
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .client:hover .badge { transform: translateY(-4px) rotate(-3deg); border-color: var(--rust); }
+  .badge img { width: 58%; height: 58%; object-fit: contain; border-radius: 6px; }
+  .client span { font-size: 15px; color: var(--ink-soft); }
+  .client.more .badge { font-size: 30px; color: var(--rust); }
+
+  .contact .intro { margin: 0 auto 36px; text-align: center; }
+  .contact h2 { text-align: center; max-width: 24ch; margin: 0 auto 18px; }
+  .contact .kicker { text-align: center; }
+  form.reach {
+    max-width: 640px; margin: 0 auto; display: grid; gap: 16px;
+    background: rgba(255,255,255,.45); border: 1px solid var(--line); border-radius: 22px; padding: 34px;
+  }
+  form.reach .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  form.reach label { display: grid; gap: 6px; font-size: 15px; color: var(--ink-soft); }
+  form.reach input, form.reach textarea {
+    font: inherit; font-size: 17px; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  form.reach input:focus, form.reach textarea:focus { outline: 2px solid var(--moss); outline-offset: 1px; border-color: transparent; }
+  form.reach textarea { min-height: 150px; resize: vertical; }
+  form.reach button { justify-self: start; border: 0; cursor: pointer; font: inherit; }
+  .form-note { font-size: 15px; color: var(--ink-soft); min-height: 1.4em; margin: 0; }
+  .direct { text-align: center; margin-top: 30px; color: var(--ink-soft); font-size: 22px; }
+  .direct a { font-family: var(--serif); font-size: 28px; display: inline-block; margin-top: 6px; }
+  .hp { display: none; }
+
+  .team { text-align: center; }
+  .person {
+    display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: var(--ink);
+    background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 999px;
+    padding: 12px 14px 12px 12px; min-height: 44px; transition: border-color .2s ease, transform .2s ease;
+  }
+  .person:hover { border-color: var(--pine); transform: translateY(-2px); color: var(--ink); }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--pine); color: var(--paper);
+    display: grid; place-items: center; font-family: var(--serif); font-size: 20px; }
+  .who { display: grid; text-align: left; line-height: 1.3; }
+  .who span { color: var(--ink-soft); font-size: 15px; }
+  .li { background: #0a66c2; color: #fff; border-radius: 999px; padding: 8px 16px; font-size: 15px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+  @media (max-width: 1000px) { .clients { flex-wrap: wrap; overflow: visible; } }
+
+  footer { padding: 40px 0 50px; color: var(--ink-soft); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    nav { display: none; }
+    .grid { grid-template-columns: 1fr; }
+    form.reach .row { grid-template-columns: 1fr; }
+    form.reach { padding: 24px; }
+      .btn.ghost { margin: 12px 0 0; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ridge path.draw { animation: none; stroke-dashoffset: 0; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 L11 10 L16 18 L21 8 L30 26 Z" fill="#234236"/><path d="M19.2 11.6 L21 8 L22.8 11.6 Z" fill="#f6f1e7"/></svg>
+      <span>Carpathian Code Forge</span>
+    </a>
+    <nav>
+      <a href="#clients">Clients</a>
+      <a href="#work">What we do</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">Software studio, Romania</div>
+    <h1>Software built with <em>care</em>.</h1>
+    <p class="lede">A small dev team in Romania. We build new products and fix old ones. AI makes us fast.</p>
+    <a class="btn" href="#contact">Start a project</a>
+    <a class="btn ghost" href="#work">What we do</a>
+  </div>
+</div>
+
+<svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 220 L0 150 L90 120 L170 140 L260 70 L330 110 L410 60 L500 120 L590 90 L680 140 L760 50 L850 105 L930 80 L1020 130 L1110 70 L1190 115 L1270 90 L1360 125 L1440 100 L1440 220 Z" fill="#e7ddca"/>
+  <path d="M0 220 L0 180 L120 150 L230 175 L340 120 L450 165 L560 135 L660 175 L780 110 L900 160 L1010 140 L1130 175 L1250 130 L1350 160 L1440 145 L1440 220 Z" fill="#d6c9b1"/>
+  <path class="draw" d="M0 150 L90 120 L170 140 L260 70 L330 110 L410 60 L500 120 L590 90 L680 140 L760 50 L850 105 L930 80 L1020 130 L1110 70 L1190 115 L1270 90 L1360 125 L1440 100" fill="none" stroke="#234236" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+
+<main>
+  <section id="clients">
+    <div class="wrap" style="text-align:center">
+      <div class="kicker">Clients</div>
+      <h2>Clients we have shipped for.</h2>
+      <div class="clients">
+        <div class="client reveal"><div class="badge"><img src="https://www.fisglobal.com/Assets/fisglobal/images/apple-touch-icon-180x180.png" alt="FIS Global logo"></div><span>FIS Global</span></div>
+        <div class="client reveal"><div class="badge"><img src="logos/dell.svg" alt="Dell logo"></div><span>Dell</span></div>
+        <div class="client reveal"><div class="badge"><img src="logos/mastercard.svg" alt="Mastercard logo"></div><span>Mastercard</span></div>
+        <div class="client reveal"><div class="badge"><img src="logos/beatstars.svg" alt="BeatStars logo"></div><span>BeatStars</span></div>
+        <div class="client reveal"><div class="badge"><img src="logos/rebound.png" alt="Rebound Returns logo"></div><span>Rebound Returns</span></div>
+        <div class="client reveal"><div class="badge"><img src="logos/betfair.svg" alt="Betfair logo"></div><span>Betfair</span></div>
+        <div class="client reveal"><div class="badge"><img src="logos/datev.svg" alt="DATEV logo"></div><span>DATEV</span></div>
+        <div class="client reveal"><div class="badge"><img src="logos/flip.png" alt="Flip logo"></div><span>Flip</span></div>
+        <div class="client more reveal"><div class="badge">+</div><span>and more</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="work">
+    <div class="wrap">
+      <div class="kicker">What we do</div>
+      <h2>New builds. Old systems.</h2>
+      <p class="intro">Greenfield or brownfield, we ship faster with AI. Your data stays safe.</p>
+      <div class="grid">
+        <div class="card reveal">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#234236" stroke-width="2" stroke-linecap="round"><rect x="6" y="10" width="36" height="26" rx="3"/><path d="M6 17h36M18 42h12M24 36v6"/></svg>
+          <h3>Greenfield</h3>
+          <p>New product? We build the first version fast.</p>
+        </div>
+        <div class="card reveal">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#234236" stroke-width="2" stroke-linecap="round"><path d="M14 30a10 10 0 1 1 4 7"/><path d="M12 24v7h7"/><path d="M24 19v6l4 3"/></svg>
+          <h3>Brownfield</h3>
+          <p>Old code? We modernize it while it runs.</p>
+        </div>
+        <div class="card reveal">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#234236" stroke-width="2" stroke-linecap="round"><path d="M24 6l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M37 32l1.5 4 4 1.5-4 1.5L37 43l-1.5-4-4-1.5 4-1.5z"/></svg>
+          <h3>AI speed</h3>
+          <p>AI helps us build. A person checks every change.</p>
+        </div>
+        <div class="card reveal">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#234236" stroke-width="2" stroke-linecap="round"><rect x="12" y="21" width="24" height="19" rx="3"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/><circle cx="24" cy="30" r="2.5"/></svg>
+          <h3>Safe data</h3>
+          <p>Your data stays with you. AI can run on your servers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap team">
+      <div class="kicker">Team</div>
+      <h2>Real people. Check us.</h2>
+      <a class="person reveal" href="https://www.linkedin.com/in/ovidiu-m-19b279322/" target="_blank" rel="noopener">
+        <span class="avatar">OM</span>
+        <span class="who"><b>Ovidiu Maxim</b><span>Founder</span></span>
+        <span class="li">LinkedIn</span>
+      </a>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="kicker">Contact</div>
+      <h2>Let's talk.</h2>
+      <p class="intro">A few lines are enough.</p>
+      <form class="reach" id="reach">
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New message from the Carpathian Code Forge website">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <div class="row">
+          <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <label>Company (optional)<input type="text" name="company" autocomplete="organization"></label>
+        <label>What do you need?<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-note" id="form-note" role="status"></p>
+      </form>
+      <p class="direct">Or email us<br><a href="mailto:maxim.software.lab@gmail.com">maxim.software.lab@gmail.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Carpathian Code Forge is a brand of Maxim Software Labs SRL · Romania</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 90);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  const form = document.getElementById('reach');
+  const note = document.getElementById('form-note');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    note.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+      const data = await res.json();
+      if (data.success) { form.reset(); note.textContent = 'Sent. Thank you!'; }
+      else { note.textContent = 'Error. Please email us.'; }
+    } catch (e) {
+      note.textContent = 'Error. Please email us.';
+    }
+  });
+</script>
+</body>
+</html>
